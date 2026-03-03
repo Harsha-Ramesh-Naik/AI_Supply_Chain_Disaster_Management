@@ -1,710 +1,728 @@
-Process started at: 2024-11-01 11:53:19.223134
+Process started at: 2025-02-28 09:46:06.860098
 Loading data...
     DATABASE: data/DisasterResponse.db
+
+Sample Training Data (X_train):
+7    i have spare clothes and food if anyone needs ...
+0    please contact me  my house is available for a...
+4    i need help evacuating this place  it s comple...
+3                we are running low on food and water 
+9    floodwaters have contaminated our drinking sup...
+Name: message, dtype: object
+
+Sample Training Labels (Y_train):
+   related  request  offer  ...  food_security  logistics  clean_water
+7        1        0      1  ...              1          0            0
+0        0        0      1  ...              0          0            0
+4        1        1      0  ...              0          0            0
+3        1        1      0  ...              1          0            1
+9        1        1      0  ...              0          0            1
+
+[5 rows x 36 columns]
 Building model...
 Training model...
 Fitting 5 folds for each of 96 candidates, totalling 480 fits
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  36.3s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  54.6s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  51.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  36.2s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  33.4s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  55.6s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  50.7s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  50.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  34.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  32.4s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  59.8s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  50.3s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  35.9s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  33.2s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  58.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  52.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  34.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  34.6s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  59.9s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  56.6s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  52.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  34.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  34.6s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  55.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  48.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  33.6s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  32.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  49.3s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  34.8s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  34.3s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  59.7s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  58.2s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  51.4s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  35.2s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  34.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  52.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  35.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  33.8s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  59.7s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  57.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  48.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  34.3s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  32.2s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  52.8s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  33.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  34.8s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  55.3s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  48.9s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.7min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  34.4s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  32.4s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  54.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  54.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  50.7s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  48.7s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  32.8s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  33.8s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  59.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  52.9s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  53.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  54.5s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  50.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  34.1s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  32.0s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  59.2s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  52.9s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  50.6s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  50.7s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  36.4s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  50.4s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  50.7s
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 4.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.7min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  45.3s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 5.2min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 4.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.7min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  43.2s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 5.2min
-Evaluating model...
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   4.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   4.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   4.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   8.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   7.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  13.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  12.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  13.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   5.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   5.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   8.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   8.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   8.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  13.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  12.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  12.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  10.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.8s[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   4.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   8.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   8.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   7.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   8.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  12.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  13.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   5.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   5.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   5.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   7.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   8.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   8.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  13.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  12.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  12.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.7s[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   7.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  12.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  13.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  13.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   2.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   2.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   2.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   5.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   5.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   5.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   8.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  14.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  12.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  12.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  14.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  15.7s[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   4.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   5.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   8.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   7.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   7.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  13.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   5.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   5.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   5.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   8.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   8.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  13.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  13.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  12.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  13.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  15.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  16.0s[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   4.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   7.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  12.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  13.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   5.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   5.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   5.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   7.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   8.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   8.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  13.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  13.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  12.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  10.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  15.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  16.3s[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   5.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   4.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   8.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  12.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  13.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  13.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   5.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   5.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   5.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   8.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  13.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  13.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   7.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  15.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  15.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.3s[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   4.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   8.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  13.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  13.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   5.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   5.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   8.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   7.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   8.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  13.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  12.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  14.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  10.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  16.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  16.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.2s[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.4s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   2.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   4.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   4.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   7.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   8.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   7.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  13.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  12.9s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   2.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   2.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   5.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   5.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   5.5s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   8.1s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   7.8s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   7.7s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   8.3s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  14.2s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  13.0s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  12.6s
+[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  14.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  15.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  15.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  16.0sEvaluating model...
 
 # Evaluation for related
-Accuracy: 0.99
+Accuracy: 1.00
 Precision score: 1.00
 Recall score: 1.00
-F1-score: 0.99
+F1-score: 1.00
 
 # Evaluation for request
-Accuracy: 0.87
-Precision score: 0.71
-Recall score: 0.72
-F1-score: 0.87
+Accuracy: 1.00
+Precision score: 1.00
+Recall score: 1.00
+F1-score: 1.00
 
 # Evaluation for offer
-Accuracy: 0.99
+Accuracy: 1.00
 Precision score: 0.00
 Recall score: 0.00
-F1-score: 0.99
+F1-score: 1.00
 
-# Evaluation for aid_related
-Accuracy: 0.72
-Precision score: 0.80
-Recall score: 0.66
-F1-score: 0.72
+# Evaluation for aid_centers
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
 
 # Evaluation for medical_help
-Accuracy: 0.90
-Precision score: 0.50
-Recall score: 0.56
-F1-score: 0.91
-
-# Evaluation for medical_products
-Accuracy: 0.93
-Precision score: 0.43
-Recall score: 0.50
-F1-score: 0.93
+Accuracy: 0.50
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 0.33
 
 # Evaluation for search_and_rescue
-Accuracy: 0.96
-Precision score: 0.53
-Recall score: 0.26
-F1-score: 0.96
-
-# Evaluation for security
-Accuracy: 0.97
-Precision score: 0.27
-Recall score: 0.15
-F1-score: 0.97
-
-# Evaluation for military
-Accuracy: 0.96
-Precision score: 0.55
-Recall score: 0.63
-F1-score: 0.97
-
-# Evaluation for child_alone
 Accuracy: 1.00
 Precision score: 0.00
 Recall score: 0.00
 F1-score: 1.00
 
 # Evaluation for water
-Accuracy: 0.96
-Precision score: 0.72
-Recall score: 0.82
-F1-score: 0.96
-
-# Evaluation for food
-Accuracy: 0.94
-Precision score: 0.80
-Recall score: 0.82
-F1-score: 0.94
-
-# Evaluation for shelter
-Accuracy: 0.92
-Precision score: 0.68
-Recall score: 0.71
-F1-score: 0.92
-
-# Evaluation for clothing
-Accuracy: 0.98
-Precision score: 0.58
-Recall score: 0.53
-F1-score: 0.98
-
-# Evaluation for money
-Accuracy: 0.97
-Precision score: 0.51
-Recall score: 0.41
-F1-score: 0.97
-
-# Evaluation for missing_people
-Accuracy: 0.99
-Precision score: 0.78
-Recall score: 0.22
-F1-score: 0.98
-
-# Evaluation for refugees
-Accuracy: 0.95
-Precision score: 0.41
-Recall score: 0.43
-F1-score: 0.95
-
-# Evaluation for death
-Accuracy: 0.96
-Precision score: 0.67
-Recall score: 0.56
-F1-score: 0.96
-
-# Evaluation for other_aid
-Accuracy: 0.80
-Precision score: 0.42
-Recall score: 0.44
-F1-score: 0.80
-
-# Evaluation for infrastructure_related
-Accuracy: 0.88
-Precision score: 0.33
-Recall score: 0.36
-F1-score: 0.88
-
-# Evaluation for transport
-Accuracy: 0.95
-Precision score: 0.51
-Recall score: 0.39
-F1-score: 0.95
-
-# Evaluation for buildings
-Accuracy: 0.94
-Precision score: 0.56
-Recall score: 0.67
-F1-score: 0.94
-
-# Evaluation for electricity
-Accuracy: 0.98
-Precision score: 0.59
-Recall score: 0.50
-F1-score: 0.98
-
-# Evaluation for tools
-Accuracy: 0.99
+Accuracy: 1.00
 Precision score: 0.00
 Recall score: 0.00
-F1-score: 0.99
-
-# Evaluation for hospitals
-Accuracy: 0.98
-Precision score: 0.30
-Recall score: 0.18
-F1-score: 0.98
-
-# Evaluation for shops
-Accuracy: 0.99
-Precision score: 0.00
-Recall score: 0.00
-F1-score: 0.99
-
-# Evaluation for aid_centers
-Accuracy: 0.98
-Precision score: 0.40
-Recall score: 0.06
-F1-score: 0.97
-
-# Evaluation for other_infrastructure
-Accuracy: 0.91
-Precision score: 0.27
-Recall score: 0.31
-F1-score: 0.92
-
-# Evaluation for weather_related
-Accuracy: 0.86
-Precision score: 0.85
-Recall score: 0.76
-F1-score: 0.86
-
-# Evaluation for floods
-Accuracy: 0.93
-Precision score: 0.66
-Recall score: 0.72
-F1-score: 0.93
-
-# Evaluation for storm
-Accuracy: 0.93
-Precision score: 0.70
-Recall score: 0.77
-F1-score: 0.94
+F1-score: 1.00
 
 # Evaluation for fire
-Accuracy: 0.99
-Precision score: 0.57
-Recall score: 0.15
-F1-score: 0.98
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
 
 # Evaluation for earthquake
-Accuracy: 0.96
-Precision score: 0.88
-Recall score: 0.82
-F1-score: 0.96
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
 
-# Evaluation for cold
-Accuracy: 0.98
-Precision score: 0.68
-Recall score: 0.54
-F1-score: 0.98
+# Evaluation for food
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
 
-# Evaluation for other_weather
-Accuracy: 0.92
-Precision score: 0.38
-Recall score: 0.41
-F1-score: 0.92
+# Evaluation for floods
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
 
-# Evaluation for direct_report
-Accuracy: 0.81
-Precision score: 0.64
-Recall score: 0.67
-F1-score: 0.81
+# Evaluation for weather_related
+Accuracy: 0.50
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 0.33
 
-Macro-averaged F1-score: 0.94
+# Evaluation for shelter
+Accuracy: 0.50
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 0.33
+
+# Evaluation for animal_related
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for infrastructure
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for transport
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for communication
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for evacuation
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for security
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for psychosocial_support
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for legal_assistance
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for education
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for donation
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for volunteers
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for healthcare
+Accuracy: 0.50
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 0.33
+
+# Evaluation for recovery
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for financial_assistance
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for cleanup
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for safety
+Accuracy: 1.00
+Precision score: 1.00
+Recall score: 1.00
+F1-score: 1.00
+
+# Evaluation for preparedness
+Accuracy: 0.50
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 0.33
+
+# Evaluation for vaccination
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for medical_supply
+Accuracy: 0.50
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 0.33
+
+# Evaluation for power
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for food_security
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for logistics
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+# Evaluation for clean_water
+Accuracy: 1.00
+Precision score: 0.00
+Recall score: 0.00
+F1-score: 1.00
+
+Macro-averaged F1-score: 0.89
 Saving model...
     MODEL: models/classifier.pkl
 Trained model saved!
-Process ended at: 2024-11-01 12:57:23.122219
-Total execution time: 1:04:03.899085
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  44.7s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 5.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 4.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  44.9s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  45.2s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  45.2s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  46.2s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  44.1s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  44.8s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 5.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 4.9min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  45.4s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  45.8s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  46.4s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  46.4s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  44.9s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 5.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 5.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 4.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  46.0s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  43.8s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  45.0s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 5.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.6min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.3min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  45.3s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 4.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  45.1s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 4.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.7min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  43.5s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 4.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 4.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  43.7s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  46.0s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 4.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  44.9s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 5.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.7min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  43.2s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 4.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 4.2min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.4min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.7min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  44.1s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.5min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 5.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 4.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 4.1min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  46.6s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  43.7s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  45.9s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 5.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.9min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 2.5min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 4.0min
-[CV] END clf__estimator__class_weight=balanced, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 3.8min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  44.1s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  44.1s
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 1.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 2.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time= 3.4min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 3.3min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time= 1.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time= 2.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.0min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 3.1min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time= 2.9min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time= 5.2min
-[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time= 4.1min
+Process ended at: 2025-02-28 09:54:27.403873
+Total execution time: 0:08:20.543775
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  15.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  16.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.5s
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  16.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  16.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.1s
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  16.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  16.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  15.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  11.0s
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  15.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  16.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.7s
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  16.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  13.1s
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  16.0s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   3.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  16.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  14.6s
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  15.8s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  15.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=10, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  16.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   3.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=   9.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   9.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=  16.1s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  16.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=  11.4s
+
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=100, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   3.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   6.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=2000, tfidf__ngram_range=(1, 1); total time=   6.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   6.5s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=200, tfidf__max_features=4000, tfidf__ngram_range=(1, 2); total time=   6.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=   9.2s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=   9.7s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=300, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=   9.6s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 1); total time=  15.3s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=1000, tfidf__ngram_range=(1, 2); total time=  16.4s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=2000, tfidf__ngram_range=(1, 2); total time=  15.9s
+[CV] END clf__estimator__class_weight=balanced_subsample, clf__estimator__max_depth=20, clf__estimator__n_estimators=500, tfidf__max_features=4000, tfidf__ngram_range=(1, 1); total time=  14.8s

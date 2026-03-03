@@ -73,6 +73,12 @@ def main():
 
         X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.2)
 
+        print("\nSample Training Data (X_train):")
+        print(X_train.head())  # Print first few training messages
+
+        print("\nSample Training Labels (Y_train):")
+        print(Y_train.head())  # Print first few training labels
+
         print('Building model...')
         # model = build_pipeline()
         model = build_model()

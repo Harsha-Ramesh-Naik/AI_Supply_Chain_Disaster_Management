@@ -2,10 +2,10 @@ import sys
 import pandas as pd
 import re
 import numpy as np
-
 from IPython.display import display
 from sqlalchemy import create_engine
 
+print("I am here")
 head_n_of_records = 5
 pd.options.display.max_columns = None
 pd.options.display.max_rows = None
@@ -13,18 +13,23 @@ pd.options.display.max_rows = None
 url_pattern = r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+'
 message_pattern = r"[^a-zA-Z]"
 
-almost_empty_threshold = 0.07
-almost_empty_categories = ['aid_centers', 'buildings', 'child_alone', 'clothing', 'cold', 'death', 'electricity', 'fire',
-                           'hospitals', 'infrastructure_related', 'medical_products', 'military',
-                           'missing_people', 'money', 'offer', 'other_infrastructure', 'other_weather',
-                           'refugees', 'related', 'search_and_rescue', 'security', 'shops', 'tools',
-                           'transport', 'water']
+almost_empty_threshold = 0.01
+# almost_empty_categories = ['aid_centers', 'buildings', 'child_alone', 'clothing', 'cold', 'death', 'electricity', 'fire',
+#                            'hospitals', 'infrastructure_related', 'medical_products', 'military',
+#                            'missing_people', 'money', 'offer', 'other_infrastructure', 'other_weather',
+#                            'refugees', 'related', 'search_and_rescue', 'security', 'shops', 'tools',
+#                            'transport', 'water']
+
+almost_empty_categories = ['aid_centers', 'child_alone',
+                           'hospitals', 'infrastructure_related', 'military', 'other_infrastructure', 'other_weather',
+                           'refugees', 'security', 'shops', 'tools']
 
 def load_data(messages_filepath, categories_filepath):
     df_messages = pd.read_csv(messages_filepath)
     df_categories = pd.read_csv(categories_filepath)
 
     return pd.merge(df_messages, df_categories, on='id')
+
 
 def remove_rows_with_all_zeros(df):
     Y = df.drop(['id', 'message', 'genre'], axis=1)
@@ -97,6 +102,7 @@ def save_data(df, database_filename):
     return df
 
 def main():
+    print("I am here")
     if len(sys.argv) == 4:
 
         messages_filepath, categories_filepath, database_filepath = sys.argv[1:]
@@ -111,6 +117,14 @@ def main():
         # Due to the exercise scope, we are going to use only the clean_data_base function
         # to clean the data and keep the 36 categories
         df = clean_data_base(df)
+
+        # Show what rows remain after cleaning
+        print("\nRemaining rows after cleaning:")
+        print(f"Total rows before cleaning: {len(df)}")
+        print(f"First few rows after cleaning:")
+        display(df.head())
+
+        
 
         show_value_counts(df)
 

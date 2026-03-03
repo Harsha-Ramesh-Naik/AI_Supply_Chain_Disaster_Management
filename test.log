@@ -1,0 +1,317 @@
+I am here
+I am here
+I am here
+Loading data...
+    MESSAGES: data/disaster_messages.csv
+    CATEGORIES: data/disaster_categories.csv
+Cleaning data...
+Index(['related', 'request', 'offer', 'aid_centers', 'medical_help',
+       'search_and_rescue', 'water', 'fire', 'earthquake', 'food', 'floods',
+       'weather_related', 'shelter', 'animal_related', 'infrastructure',
+       'transport', 'communication', 'evacuation', 'security',
+       'psychosocial_support', 'legal_assistance', 'education', 'donation',
+       'volunteers', 'healthcare', 'recovery', 'financial_assistance',
+       'cleanup', 'safety', 'preparedness', 'vaccination', 'medical_supply',
+       'power', 'food_security', 'logistics', 'clean_water'],
+      dtype='object', name=0)
+
+Remaining rows after cleaning:
+Total rows before cleaning: 10
+First few rows after cleaning:
+   id                                            message    genre  related  \
+0   1  please contact me  my house is available for a...   direct        0   
+1   2          there has been an earthquake in the city      news        1   
+2   3       please help  need medical supplies urgently    direct        1   
+3   4              we are running low on food and water    direct        1   
+4   5  i need help evacuating this place  it s comple...   direct        1   
+
+   request  offer  aid_centers  medical_help  search_and_rescue  water  fire  \
+0        0      1            0             0                  0      0     0   
+1        0      0            0             0                  0      0     0   
+2        1      0            0             1                  0      0     0   
+3        1      0            0             0                  0      1     0   
+4        1      0            0             0                  1      0     1   
+
+   earthquake  food  floods  weather_related  shelter  animal_related  \
+0           0     0       0                0        1               0   
+1           1     0       0                0        0               0   
+2           0     0       0                0        0               0   
+3           0     1       0                0        0               0   
+4           0     0       0                0        0               0   
+
+   infrastructure  transport  communication  evacuation  security  \
+0               0          0              0           0         0   
+1               1          0              0           0         0   
+2               0          0              0           0         0   
+3               0          0              0           0         0   
+4               1          0              0           1         0   
+
+   psychosocial_support  legal_assistance  education  donation  volunteers  \
+0                     0                 0          0         0           0   
+1                     0                 0          0         0           0   
+2                     0                 0          0         0           0   
+3                     0                 0          0         0           0   
+4                     0                 0          0         0           0   
+
+   healthcare  recovery  financial_assistance  cleanup  safety  preparedness  \
+0           0         0                     0        0       0             0   
+1           0         0                     0        0       1             1   
+2           1         0                     0        0       1             0   
+3           0         0                     0        0       1             0   
+4           0         0                     0        0       1             0   
+
+   vaccination  medical_supply  power  food_security  logistics  clean_water  
+0            0               0      0              0          0            0  
+1            0               0      0              0          0            0  
+2            0               1      0              0          0            0  
+3            0               0      0              1          0            1  
+4            0               0      0              0          0            0  
+
+Value counts for column 'genre':
+genre
+direct     0.6
+news       0.3
+ direct    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'related':
+related
+1    0.9
+0    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'request':
+request
+0    0.5
+1    0.5
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'offer':
+offer
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'aid_centers':
+aid_centers
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'medical_help':
+medical_help
+0    0.9
+1    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'search_and_rescue':
+search_and_rescue
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'water':
+water
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'fire':
+fire
+0    0.9
+1    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'earthquake':
+earthquake
+0    0.9
+1    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'food':
+food
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'floods':
+floods
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'weather_related':
+weather_related
+0    0.7
+1    0.3
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'shelter':
+shelter
+0    0.7
+1    0.3
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'animal_related':
+animal_related
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'infrastructure':
+infrastructure
+0    0.7
+1    0.3
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'transport':
+transport
+0    0.9
+1    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'communication':
+communication
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'evacuation':
+evacuation
+0    0.7
+1    0.3
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'security':
+security
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'psychosocial_support':
+psychosocial_support
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'legal_assistance':
+legal_assistance
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'education':
+education
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'donation':
+donation
+0    0.9
+1    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'volunteers':
+volunteers
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'healthcare':
+healthcare
+0    0.9
+1    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'recovery':
+recovery
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'financial_assistance':
+financial_assistance
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'cleanup':
+cleanup
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'safety':
+safety
+1    0.8
+0    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'preparedness':
+preparedness
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'vaccination':
+vaccination
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'medical_supply':
+medical_supply
+0    0.9
+1    0.1
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'power':
+power
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'food_security':
+food_security
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'logistics':
+logistics
+0    1.0
+Name: count, dtype: float64
+----------------------------------------
+
+Value counts for column 'clean_water':
+clean_water
+0    0.8
+1    0.2
+Name: count, dtype: float64
+----------------------------------------
+Saving data...
+    DATABASE: data/DisasterResponse.db
+Cleaned data saved to database!

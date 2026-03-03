@@ -2,6 +2,7 @@ import sys
 import os
 import pickle
 import string
+import warnings
 
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import word_tokenize
@@ -9,9 +10,13 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.multioutput import MultiOutputClassifier
 from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 seed = 42
 tokens_to_filter = {'ha', 'u', 'wa'}
+custom_stop_words = list(ENGLISH_STOP_WORDS) + list(tokens_to_filter)
+
+warnings.filterwarnings("ignore", message="The parameter 'token_pattern' will not be used since 'tokenizer' is not None")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODELS_DIR = os.path.abspath(os.path.join(BASE_DIR, "../models"))
@@ -45,9 +50,9 @@ class CustomModel:
             ('tfidf', TfidfVectorizer(
                 tokenizer=CustomModel.tokenize,
                 lowercase=False,
-                stop_words='english',
-                max_df = 0.9,
-                min_df = 2,
+                stop_words=custom_stop_words,
+                max_df = 0.95,
+                min_df = 1,
                 norm = 'l2',
             )),
             ('clf', MultiOutputClassifier(

@@ -8,15 +8,14 @@
 {% endblock %}
 
 {% block content %}
-    <h1 class="text-center">Result</h1>
-        <div class="d-flex flex-wrap justify-content-center">
+    <h1 class="text-center">Classification Results</h1>
+    <div class="d-flex flex-wrap justify-content-center mt-3">
         {% for category, classification in classification_result.items() %}
             {% if classification == 1 %}
-                <span class="badge bg-primary m-1 fs-5">{{category.replace('_', ' ').title()}}</span>
+                <span class="badge bg-primary m-2 p-2">{{category.replace('_', ' ').title()}}</span>
             {% else %}
-                <span class="badge bg-dark-subtle m-1 fs-5">{{category.replace('_', ' ').title()}}</span>
+                <span class="badge bg-secondary m-2 p-2">{{category.replace('_', ' ').title()}}</span>
             {% endif %}
         {% endfor %}
-        </div>
     </div>
 {% endblock %}
